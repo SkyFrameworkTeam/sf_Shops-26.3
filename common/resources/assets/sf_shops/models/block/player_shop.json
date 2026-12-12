@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/orientable",
+  "textures": {
+    "top": "sf_shops:block/player_shop_top",
+    "front": "sf_shops:block/player_shop_front",
+    "side": "sf_shops:block/player_shop_side"
+  }
+}

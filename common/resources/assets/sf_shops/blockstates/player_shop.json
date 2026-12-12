@@ -1,0 +1,8 @@
+{
+  "variants": {
+    "facing=north": { "model": "sf_shops:block/player_shop" },
+    "facing=east": { "model": "sf_shops:block/player_shop", "y": 90 },
+    "facing=south": { "model": "sf_shops:block/player_shop", "y": 180 },
+    "facing=west": { "model": "sf_shops:block/player_shop", "y": 270 }
+  }
+}
