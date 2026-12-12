@@ -1,0 +1,79 @@
+plugins {
+	id 'net.fabricmc.fabric-loom' version "${loom_version}"
+}
+
+version = project.mod_version
+group = project.maven_group
+
+base {
+	// sf_shops-fabric-<mc>-<version>.jar
+	archivesName = "${project.mod_id}-fabric-${project.minecraft_version}"
+}
+
+repositories {
+	mavenCentral()
+}
+
+// Code and resources shared by Fabric and NeoForge (Minecraft 26.x is unobfuscated: same Mojang names on both): ../common
+sourceSets {
+	main {
+		java { srcDir '../common/java' }
+		resources { srcDir '../common/resources' }
+	}
+}
+
+dependencies {
+	minecraft "com.mojang:minecraft:${project.minecraft_version}"
+	implementation "net.fabricmc:fabric-loader:${project.loader_version}"
+	implementation "net.fabricmc.fabric-api:fabric-api:${project.fabric_api_version}"
+}
+
+loom {
+	runs {
+		server {
+			runDir "run-server"
+		}
+	}
+}
+
+processResources {
+	def modVersion = project.version.toString()
+	inputs.property "version", modVersion
+	filesMatching("fabric.mod.json") {
+		expand "version": modVersion
+	}
+}
+
+tasks.withType(JavaCompile).configureEach {
+	it.options.release = 25
+	it.options.encoding = 'UTF-8'
+}
+
+java {
+	sourceCompatibility = JavaVersion.VERSION_25
+	targetCompatibility = JavaVersion.VERSION_25
+}
+
+jar {
+	from(rootProject.file('../LICENSE')) {
+		rename { "${it}_sf_shops" }
+	}
+}
+
+// In-game automated tests: ./gradlew runGameTest. Cases shared with NeoForge in ../gametest-common. Never in the jar.
+fabricApi {
+	configureTests {
+		createSourceSet = true
+		modId = "sf_shops-gametest"
+		enableGameTests = true
+		enableClientGameTests = true
+		eula = true
+	}
+}
+
+sourceSets {
+	gametest {
+		java { srcDir "../gametest-common/java" }
+		resources { srcDir "../gametest-common/resources" }
+	}
+}

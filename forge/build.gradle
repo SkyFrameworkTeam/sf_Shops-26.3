@@ -1,0 +1,72 @@
+plugins {
+    id 'java'
+    id 'net.minecraftforge.gradle' version '[7.0.17,8)'
+}
+
+version = mod_version
+group = maven_group
+
+base {
+    // sf_shops-forge-<mc>-<version>.jar
+    archivesName = "${mod_id}-forge-${minecraft_version}"
+}
+
+// Minecraft 26.x runs on Java 25.
+java.toolchain.languageVersion = JavaLanguageVersion.of(25)
+
+// Codigo y recursos comunes a Fabric, NeoForge y Forge (26.x sin ofuscar: mismos nombres de Mojang): ../common
+sourceSets {
+    main {
+        java { srcDir '../common/java' }
+        resources { srcDir '../common/resources' }
+    }
+}
+
+minecraft {
+    runs {
+        configureEach {
+            workingDir = layout.projectDirectory.dir('run')
+        }
+        register('client')
+        register('server') {
+            workingDir = layout.projectDirectory.dir('run-server')
+            args '--nogui'
+        }
+    }
+}
+
+repositories {
+    minecraft.mavenizer(it)
+    maven fg.forgeMaven
+    maven fg.minecraftLibsMaven
+    mavenCentral()
+}
+
+dependencies {
+    implementation minecraft.dependency("net.minecraftforge:forge:${minecraft_version}-${forge_version}")
+    annotationProcessor 'net.minecraftforge:eventbus-validator:7.0.6'
+}
+
+processResources {
+    def modVersion = project.version.toString()
+    inputs.property "version", modVersion
+    filesMatching("META-INF/mods.toml") {
+        expand "version": modVersion
+    }
+}
+
+tasks.withType(JavaCompile).configureEach {
+    options.encoding = 'UTF-8'
+}
+
+jar {
+    from(rootProject.file('../LICENSE')) {
+        rename { "${it}_sf_shops" }
+    }
+}
+
+// Autoprueba SOLO de desarrollo: ./gradlew build -Pselftest=true y se prueba el jar en un servidor Forge real con
+// -Dsfshops.selftest=true (NUNCA publicar un jar compilado asi).
+if (project.hasProperty('selftest')) {
+    sourceSets.main.java.srcDirs += [rootProject.file('../selftest/java'), rootProject.file('../selftest/forge')]
+}
