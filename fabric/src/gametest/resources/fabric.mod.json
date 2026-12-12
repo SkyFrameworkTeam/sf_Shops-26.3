@@ -1,0 +1,11 @@
+{
+	"schemaVersion": 1,
+	"id": "sf_shops-gametest",
+	"version": "1.0.0",
+	"environment": "*",
+	"entrypoints": {
+		"fabric-gametest": ["com.skyframework.shops.gametest.FabricShopsGameTests"],
+		"fabric-client-gametest": ["com.skyframework.shops.gametest.ShopsClientGameTest"]
+	},
+	"depends": {"sf_shops": "*"}
+}
