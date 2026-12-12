@@ -1,0 +1,38 @@
+license = "GPL-3.0-only"
+
+[[mods]]
+modId = "sf_shops"
+version = "${version}"
+displayName = "SkyFramework Shops"
+authors = "SkyFramework"
+iconFile = "assets/sf_shops/icon.png"
+description = '''Admin and player block shops. Pay with money (CobbleDollars, Numismatic Overhaul, Vault) or barter items.'''
+
+[[dependencies.sf_shops]]
+modId = "neoforge"
+type = "required"
+versionRange = "[26.3.0,)"
+ordering = "NONE"
+side = "BOTH"
+
+[[dependencies.sf_shops]]
+modId = "minecraft"
+type = "required"
+versionRange = "[26.3]"
+ordering = "NONE"
+side = "BOTH"
+
+# Opcionales: si estan, se puede pagar con dinero. Si no, solo trueque. Nunca son obligatorios.
+[[dependencies.sf_shops]]
+modId = "cobbledollars"
+type = "optional"
+versionRange = "*"
+ordering = "NONE"
+side = "BOTH"
+
+[[dependencies.sf_shops]]
+modId = "numismaticoverhaul"
+type = "optional"
+versionRange = "*"
+ordering = "NONE"
+side = "BOTH"

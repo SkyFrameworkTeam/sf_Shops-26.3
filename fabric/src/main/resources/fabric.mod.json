@@ -1,0 +1,25 @@
+{
+  "schemaVersion": 1,
+  "id": "sf_shops",
+  "version": "${version}",
+  "name": "SkyFramework Shops",
+  "description": "Admin and player block shops. Pay with money (CobbleDollars, Common Economy API, Numismatic, Vault) or barter items.",
+  "authors": ["SkyFramework"],
+  "license": "GPL-3.0-only",
+  "icon": "assets/sf_shops/icon.png",
+  "environment": "*",
+  "entrypoints": {
+    "main": ["com.skyframework.shops.fabric.SfShopsFabric"],
+    "client": ["com.skyframework.shops.fabric.SfShopsFabricClient"]
+  },
+  "depends": {
+    "fabricloader": ">=0.20.1",
+    "fabric-api": "*",
+    "minecraft": "~26.3",
+    "java": ">=25"
+  },
+  "suggests": {
+    "cobbledollars": "*",
+    "common-economy-api": "*"
+  }
+}

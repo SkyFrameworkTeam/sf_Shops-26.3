@@ -1,0 +1,33 @@
+modLoader = "javafml"
+loaderVersion = "[66,)"
+license = "GPL-3.0-only"
+
+[[mods]]
+modId = "sf_shops"
+version = "${version}"
+displayName = "SkyFramework Shops"
+authors = "SkyFramework"
+logoFile = "assets/sf_shops/icon.png"
+description = '''Admin and player block shops. Pay with money (Saro's Money, a scoreboard objective, Vault) or barter items.'''
+
+[[dependencies.sf_shops]]
+modId = "forge"
+mandatory = true
+versionRange = "[66,)"
+ordering = "NONE"
+side = "BOTH"
+
+[[dependencies.sf_shops]]
+modId = "minecraft"
+mandatory = true
+versionRange = "[26.3,26.4)"
+ordering = "NONE"
+side = "BOTH"
+
+# Opcional: si esta, se puede pagar con su dinero. Si no, solo trueque (o el marcador si se configura).
+[[dependencies.sf_shops]]
+modId = "saros__money_mod"
+mandatory = false
+versionRange = "*"
+ordering = "NONE"
+side = "BOTH"
