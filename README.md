@@ -260,3 +260,10 @@ Hacen falta dos jugadores: **A** (dueño) y **B** (cliente), y CobbleDollars ins
     varias compras de golpe) sigue funcionando.
 14. **Sin Cobblemon:** igual que el anterior; el mod no depende de Cobblemon para nada.
 15. **Reiniciar el servidor:** tras reiniciar, las ofertas, el stock, los ingresos y el dueño siguen igual.
+
+## Links
+
+- Issues and suggestions: https://github.com/SkyFrameworkTeam/SkyFrameworkMods-Issues/issues
+- Discord: TODO(Javi): add the SkyFramework Discord invite.
+- How this mod was made (AI assistance): [AI_DISCLOSURE.md](AI_DISCLOSURE.md)
+- Design notes: [DESIGN.md](DESIGN.md)
