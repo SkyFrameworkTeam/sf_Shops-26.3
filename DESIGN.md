@@ -4,9 +4,15 @@ This file only contains what is recorded in the code and in my project notes. Se
 
 ## Why this mod exists (the problem it solves on my server)
 
-TODO(Javi): explain what was missing on your server and why you wanted it.
+Same design as [sf_Shops](https://github.com/SkyFrameworkTeam/sf_Shops).
+
+I made this mod to cover admin and player block shops that sell for money or barter items.
 
 ## Key design decisions
+
+I decided everything. Claude only wrote and reviewed the code following my instructions to carry out the whole process. Everything has been reviewed and supervised by me, in every mod I create.
+
+Technical details recorded in the project notes:
 
 - Admin shops and player shops. Breaking a player shop keeps its contents inside the item (like a shulker box).
 - Barter with up to 3 items per offer; stock of 27 (later 54 slots).
@@ -15,9 +21,13 @@ TODO(Javi): explain what was missing on your server and why you wanted it.
 - Own `Platform` interface instead of Architectury API for registration, menus and payloads.
 - Admin edit: Shift + right-click with an EMPTY hand (vanilla ignores the block when sneaking with an item).
 
+## Problems found while using it
+
+The player's inventory did not update while a shop was open, and stock had to be checked before price; both were fixed.
+
 ## Permissions
 
-- `/sf_shops`: TODO(Javi): permission level / who can use it.
+- `/sf_shops`
 
 ## Naming and versioning
 
